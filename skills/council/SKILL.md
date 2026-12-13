@@ -1,0 +1,53 @@
+---
+name: council
+description: Trigger this if the user says 'council'. Runs a dual-model review or design critique with Gemini 4 Neon (High) and Claude Opus 5.5 (High) until both agree.
+---
+
+# Council (Gemini 4 Neon High + Claude Opus 5.5 High)
+
+Before running a council audit, address any known issues, fix outstanding PR comments, and run relevant local checks (typecheck, lint, targeted tests). Give the council the updated implementation; do not defer known fixes until reviews return. If the user explicitly wants to discard the current implementation and brainstorm alternatives, skip fixes to code being replaced.
+
+## Fixed Council Members
+
+Always convene these exact two council seats at **high** reasoning effort (unless the user explicitly names different models in the current turn):
+
+1. **Gemini 4 Neon (High)** — Product UX, visual design craft, frontend ergonomics, responsiveness, accessibility, and practical user flow.
+2. **Claude Opus 5.5 (High)** — Architecture, TypeScript/backend correctness, edge cases, security/privacy, test signal, and copy tightness.
+
+In T3 Code, call `orchestrator_capabilities` once per thread to resolve the exact `providerInstanceId`, `model`, and high-effort `options` for **Gemini 4 Neon** and **Claude Opus 5.5**, then call `delegate_task` in parallel for each seat.
+- If a named member is unavailable, report that clearly instead of silently substituting another model.
+- When the lead agent is already one of the two models, either spawn the other model via `delegate_task` and perform your own independent structured audit as the second seat, or spawn fresh read-only delegates for both if unbiased review is requested.
+
+## Review Rules
+
+- Keep reviewer delegates **read-only** (`do not edit files`). Never edit files while a delegate is still reading the same checkout.
+- Pass each delegate the user's goal, changed files/diff summary, and verification proof you already ran.
+- Ask each delegate for:
+  1. A **score out of 10** (`X/10`),
+  2. Concrete **P0 (must-fix)** and **P1 (should-fix)** findings with exact file paths and line numbers,
+  3. Any **scope-creep or low-value test warnings**.
+- Instruct delegates **not** to deduct points for missing permanent tests on narrow UI polish or exotic edge cases when verification proof is provided, and to flag low-value or redundant tests in the diff.
+
+## Iteration & Anti-Scope-Creep
+
+- Count each full review pass as one round. A fresh review after fixes starts a new round (always launch a new `delegate_task` for a new round rather than messaging a finished delegate).
+- Summarize useful findings, any disagreements between Neon High and Opus 5.5 High, and recommended next steps.
+- If you agree with concrete bug/quality recommendations, apply the fixes, re-verify locally, and run the next round until both seats are satisfied (typically **>= 9/10** with zero unresolved P0s).
+- **Fight scope creep:** never add speculative abstractions, extra helpers, or redundant tests solely to chase a higher score once real issues are resolved.
+
+## Reporting Format
+
+If the work has an open PR, place this section in the PR description (right before the model/harness attribution line) by editing the description — do not post a separate comment for it. If there is no PR, include it in your final reply:
+
+```markdown
+## Council review
+
+Rounds: 2
+
+| Delegate | Round 1 | Round 2 |
+| --- | --- | --- |
+| Gemini 4 Neon (High) | 8/10 | 9/10 |
+| Claude Opus 5.5 (High) | 7/10 | 9/10 |
+```
+
+If a delegate gives no score, write `no score`. Never invent a score.
