@@ -26,7 +26,7 @@ foreach ($targetRoot in $targets) {
     if (Test-Path $dest) {
       $item = Get-Item $dest -Force
       if ($item.LinkType) {
-        Remove-Item $dest -Force
+        [System.IO.Directory]::Delete($dest, $false)
       } else {
         Write-Warning "Skipping existing non-link folder: $dest"
         continue

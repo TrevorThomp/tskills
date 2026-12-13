@@ -18,6 +18,15 @@ In T3 Code, call `orchestrator_capabilities` once per thread to resolve the exac
 - If a named member is unavailable, report that clearly instead of silently substituting another model.
 - When the lead agent is already one of the two models, either spawn the other model via `delegate_task` and perform your own independent structured audit as the second seat, or spawn fresh read-only delegates for both if unbiased review is requested.
 
+## UI/UX & Frontend Design Skill Pairing
+
+Delegates do **not** automatically load frontend design skills unless instructed or enforced by a workspace rule. When a council review covers UI, UX, or frontend pages:
+
+1. **Workspace rules win first:** If the repository defines a design rule (for example `.agents/rules/frontend-design.md` pinning `gemini-frontend-design`), instruct **both** council seats to honor that repo rule and its exact brand/accessibility invariants.
+2. **Default dual-lens pairing (no repo override):**
+   - Instruct **Gemini 4 Neon (High)** to apply the `gemini-frontend-design` skill (layout rhythm, typography discipline, responsive ergonomics, visual craft, motion, and WCAG AA).
+   - Instruct **Claude Opus 5.5 (High)** to apply the `design-taste-frontend` skill if installed (anti-template taste critique, copy sharpness, visual hierarchy, and layout discipline) — keeping critiques practical and grounded in the repo's existing design system rather than imposing external starter-kit rules.
+
 ## Review Rules
 
 - Keep reviewer delegates **read-only** (`do not edit files`). Never edit files while a delegate is still reading the same checkout.
