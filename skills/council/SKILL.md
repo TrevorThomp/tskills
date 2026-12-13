@@ -39,9 +39,9 @@ In T3 Code, call `orchestrator_capabilities` once per thread to resolve the exac
 
 When a council review covers a UI page or visual component and a local dev server is available (or can be started):
 
-1. **Before screenshots:** Before making edits, open the target page in T3 Code's shared browser (`preview_status` -> `preview_open` -> `preview_navigate`) and capture clean PNG screenshots (`preview_snapshot` / screenshot saved to disk) for desktop (e.g. `1440x900`) and mobile (e.g. `390x844`) - plus dark mode (`preview_set_appearance`) if theme contrast is in scope.
-2. **After screenshots:** After applying council fixes, capture matching screenshots at the same viewports and states.
-3. **Show in thread:** Embed the before and after screenshots directly in your reply using Markdown image syntax with absolute file paths (`![Before - Desktop](/abs/path/before-desktop.png)` and `![After - Desktop](/abs/path/after-desktop.png)`), so the user can visually compare the changes right in the thread. Close any preview tab you opened once done unless the user is actively viewing it.
+1. **Before screenshots:** Before making edits, open the target page in T3 Code's shared browser (`preview_status` -> `preview_open` -> `preview_navigate`) and capture clean PNG screenshots (`preview_snapshot(save: true)`) for desktop (e.g. `1440x900`) and mobile (e.g. `390x844`) - plus dark mode (`preview_set_appearance`) if theme contrast is in scope.
+2. **After screenshots with numbered arrows:** After applying council fixes, capture matching screenshots at the same viewports and states, then **annotate the screenshots with numbered callout badges (`1`, `2`, `3`, ...) and high-contrast arrows** pointing directly to each visible change (e.g. via a quick SVG/Canvas overlay or Python Pillow/Node script writing an annotated PNG).
+3. **Show in thread:** Embed the before and annotated after screenshots directly in your reply using Markdown image syntax with absolute file paths (`![Before - Desktop](/abs/path/before-desktop.png)` and `![After - Desktop (Annotated)](/abs/path/after-desktop-annotated.png)`), followed by a matching numbered legend (`1. ...`, `2. ...`) explaining each callout. Close any preview tab you opened once done unless the user is actively viewing it.
 4. If the page requires auth that is not signed in or cannot be rendered locally, note that briefly and skip screenshots rather than blocking the council.
 
 ## Reporting Format
