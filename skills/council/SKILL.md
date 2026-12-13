@@ -35,6 +35,15 @@ In T3 Code, call `orchestrator_capabilities` once per thread to resolve the exac
 - If you agree with concrete bug/quality recommendations, apply the fixes, re-verify locally, and run the next round until both seats are satisfied (typically **>= 9/10** with zero unresolved P0s).
 - **Fight scope creep:** never add speculative abstractions, extra helpers, or redundant tests solely to chase a higher score once real issues are resolved.
 
+## Visual Proof (UI/UX Reviews)
+
+When a council review covers a UI page or visual component and a local dev server is available (or can be started):
+
+1. **Before screenshots:** Before making edits, open the target page in T3 Code's shared browser (`preview_status` -> `preview_open` -> `preview_navigate`) and capture clean PNG screenshots (`preview_snapshot` / screenshot saved to disk) for desktop (e.g. `1440x900`) and mobile (e.g. `390x844`) - plus dark mode (`preview_set_appearance`) if theme contrast is in scope.
+2. **After screenshots:** After applying council fixes, capture matching screenshots at the same viewports and states.
+3. **Show in thread:** Embed the before and after screenshots directly in your reply using Markdown image syntax with absolute file paths (`![Before - Desktop](/abs/path/before-desktop.png)` and `![After - Desktop](/abs/path/after-desktop.png)`), so the user can visually compare the changes right in the thread. Close any preview tab you opened once done unless the user is actively viewing it.
+4. If the page requires auth that is not signed in or cannot be rendered locally, note that briefly and skip screenshots rather than blocking the council.
+
 ## Reporting Format
 
 If the work has an open PR, place this section in the PR description (right before the model/harness attribution line) by editing the description — do not post a separate comment for it. If there is no PR, include it in your final reply:
