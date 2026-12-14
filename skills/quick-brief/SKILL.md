@@ -70,8 +70,8 @@ Format:
 ## Today (ET)
 - 10:30 Crude inventories (Med)
 - 14:00 FOMC minutes **High** - hawkish tone lifts yields and hits NQ hardest; dovish tone fuels a relief bounce.
-- **Today earnings:** ADBE [ES+NQ] AMC (EPS $4.53 est).
-- **Rest of week (ES/NQ):** Thu AMC AVGO [ES+NQ], COST [ES+NQ].
+- **Today earnings:** ORCL [ES] AMC (cloud database & OpenAI data-center builder; investors watching heavy debt/capex for AI buildout).
+- **Rest of week (ES/NQ):** Thu AMC MU [ES+NQ] (AI memory chips), NKE [ES] (consumer/retail), ACN [ES] (enterprise IT).
 
 ## Prints
 - **Core CPI m/m 0.4% vs 0.2% f (0.3% p)**, y/y 3.1% vs 2.9%. Hotter than forecast for the second month; shelter +0.5% and services ex-housing drove it, energy fell.
@@ -79,14 +79,14 @@ Format:
   **What it means:** inflation is re-accelerating in the sticky parts, which keeps the Fed hawkish and pushes yields up; tech/NQ and small caps take it hardest, banks and energy hold up best.
 
 ## Sectors
-- **Leading:** XLE +0.9% (XOM +1.1%), XLF +0.2% (JPM +0.6%), XLU +0.1% (NEE +0.4%)
-- **Lagging:** XLK -0.9% (NVDA -1.4%), XLY -0.7% (TSLA -1.8%), XLC -0.5% (META -0.9%)
-- **Clusters:** SMH -1.4% | IGV -0.9% | IWM -0.6%
+- **Leading:** XLE (Energy) +0.9% [XOM +1.1%], XLF (Financials) +0.2% [JPM +0.6%], XLU (Utilities) +0.1% [NEE +0.4%]
+- **Lagging:** XLK (Technology) -0.9% [NVDA -1.4%], XLY (Discretionary) -0.7% [TSLA -1.8%], XLC (Communication) -0.5% [META -0.9%]
+- **Clusters:** SMH (Semis) -1.4% | IGV (Software) -0.9% | IWM (Small caps) -0.6% | KRE (Regional banks) +0.2%
 - **Breadth:** 18 up, 79 down (of 101 large caps).
 
 ## Names to watch
-- **NVDA** [ES+NQ] -1.4%: why it moves, linked. What it does to NQ if it extends.
-- Three to four names, taken from index movers first, then any liquid outlier with real news. One line each.
+- **NVDA** [ES+NQ] (AI GPUs) -1.4%: why it moves, linked. What it does to NQ if it extends.
+- Three to four names, taken from index movers first, then any liquid outlier with real news. One line each, including a 2-5 word plain-English role tag if the company/catalyst needs context.
 
 ## News
 1. **Headline in a few words.** One or two sentences: what happened, the key number, and which sectors/index it hits. [Source](url)
@@ -100,10 +100,10 @@ Rules (strict ownership - no cross-section duplication):
 - Keep the `##` headings and order exactly as above (**Tape/Macro -> Today (ET) -> Prints -> Sectors -> Names to watch -> News**) so the AMT tape, event clock, and 08:30 prints are scanned first on both desktop and phone.
 - **Plain English, no jargon:** Never write `bps`, `1σ`, `vol-adj`, `ZQ` contract codes, or `VXN` in the brief. Express 10Y yield changes as plain `%` (e.g. `+0.07%` instead of `+7.0 bps`), call the `VIX/16` and `VXN/16` numbers from `morning-quotes` `typical swing ~±X ES / ~±Y NQ`, and state the index leader plainly (`NQ stronger than ES`, `ES stronger than NQ`, or `ES/NQ inline`).
 - **Tape & Macro:** Use `ES` and `NQ` price, rounded pts, 1-decimal `%`, and `ON` (or `GLX` after 09:30 ET) high-low + zone (`near ONH`, `mid`, `near ONL`). On `Macro`, keep just `10Y` (or note `/ZN` direction in plain words if `$TNX` is stale), `VIX`, and the typical swing; only add `Oil` (`CL`) if moving >= 1.5% or driving the day.
-- **Today (ET)** owns **strictly upcoming** High and Medium releases, Treasury auctions, oil inventories, today's major SPX/NDX earnings, and a single-line **Rest of week (ES/NQ):** earnings snapshot (strictly days *after* today, never repeating today's or yesterday's earnings; omit if none remain). If no High/Med USD releases are upcoming today, write `"No upcoming High/Med USD releases today."` Skip Low-impact filler (including routine Low-impact Fed speakers). Never list a release that already printed.
+- **Today (ET)** owns **strictly upcoming** High and Medium releases, Treasury auctions, oil inventories, today's major SPX/NDX earnings, and a single-line **Rest of week (ES/NQ):** earnings snapshot (strictly days *after* today, never repeating today's or yesterday's earnings; omit if none remain). For every earnings name, include its index tag (`[ES+NQ]` or `[ES]`) and a concise 2-6 word plain-English note on what the company is known for and why it matters (e.g. `ORCL [ES] (cloud & OpenAI data-center builder)`). If no High/Med USD releases are upcoming today, write `"No upcoming High/Med USD releases today."` Skip Low-impact filler (including routine Low-impact Fed speakers). Never list a release that already printed.
 - **Prints** owns **strictly releases that printed since yesterday's close** (anything tagged `[printed]` today or since yesterday's 16:00 ET close): actual vs forecast (and prior) in bold, the key component, then a blank line and an indented **What it means:** paragraph on growth, inflation, the Fed path, yields, and sectors. Never contradict the live futures/10Y numbers; if the tape moved the other way, say so. When nothing printed since yesterday's close, write strictly one line: `"No data since yesterday's close; next High release is <release> on <day> at <time> ET."` (or `"No data since yesterday's close; no High releases left this week."` on Friday).
-- **Sectors** uses the compact heat strip from `sector-movers` (never paste the full 13-row table into the quick brief).
-- **Names to watch** owns **single-stock moves** (3-4 names ranked by dollar move, tagged `[ES+NQ]` or `[ES]`; skip dollar-cap billions clutter and skip low-weight `"no news found"` filler).
+- **Sectors** uses the compact heat strip from `sector-movers` with **every sector/cluster ETF name spelled out in parentheses** (e.g. `XLY (Discretionary)`, `SMH (Semis)`, `IGV (Software)`, `IWM (Small caps)`, `KRE (Regional banks)`). Never paste the full 13-row table into the quick brief.
+- **Names to watch** owns **single-stock moves** (3-4 names ranked by dollar move, tagged `[ES+NQ]` or `[ES]` with a brief plain-English business/catalyst context so any headline makes immediate sense; skip dollar-cap billions clutter and skip low-weight `"no news found"` filler).
 - **News** owns **macro, geopolitics, rates, oil, and policy only** (up to 2 bullets on normal days, max 3 on heavy macro days). Do not repeat single-stock items already in **Names to watch** or data already covered in **Prints**.
 - Target **1,800-2,400 characters** total (clean, uncluttered, ~30-45 second read).
 - No em dashes. Plain dash only. No hedging filler; "unclear" is fine.
